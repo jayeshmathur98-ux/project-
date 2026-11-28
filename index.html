@@ -2,274 +2,945 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fake Job Detector</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<title>Fake Job Detector | AI Intelligence</title>
 
-        body {
-            background: linear-gradient(135deg, #e0e7ff, #f5f3ff);
-            min-height: 100vh;
-            padding: 30px 15px;
-        }
+<style>
+:root {
+    --bg: #080d1b;
+    --panel: #111a2e;
+    --panel2: #17233b;
+    --border: #263650;
+    --primary: #8b5cf6;
+    --cyan: #22d3ee;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+}
 
-        .container {
-            max-width: 750px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        h1 {
-            text-align: center;
-            color: #3730a3;
-            margin-bottom: 10px;
-        }
+body {
+    background: radial-gradient(circle at top right, #20204b, var(--bg) 50%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 25px 16px;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
 
-        label {
-            display: block;
-            margin: 15px 0 7px;
-            font-weight: bold;
-            color: #333;
-        }
+/* HEADER */
 
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 15px;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
 
-        textarea {
-            resize: vertical;
-            min-height: 90px;
-        }
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--cyan);
+}
 
-        button {
-            width: 100%;
-            margin-top: 25px;
-            padding: 14px;
-            background: #4f46e5;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            cursor: pointer;
-        }
+.status {
+    color: var(--green);
+    border: 1px solid #166534;
+    background: #052e16;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+}
 
-        button:hover {
-            background: #3730a3;
-        }
+/* HERO */
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
 
-        #result {
-            display: none;
-            margin-top: 25px;
-            padding: 18px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 18px;
-        }
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 12px;
+}
 
-        .genuine {
-            background: #dcfce7;
-            color: #166534;
-        }
+.hero h1 span {
+    color: var(--cyan);
+}
 
-        .fraud {
-            background: #fee2e2;
-            color: #991b1b;
-        }
+.hero p {
+    color: var(--muted);
+    line-height: 1.6;
+}
 
-        .error {
-            background: #fef3c7;
-            color: #92400e;
-        }
-    </style>
+/* LAYOUT */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, var(--panel), #10182a);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 17px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 16px 0 8px;
+    color: #dbeafe;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(34,211,238,0.12);
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+select option {
+    background: #17233b;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #7c3aed, #0891b2);
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px rgba(34,211,238,0.2);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* RESULT */
+
+.result-card {
+    min-height: 350px;
+    text-align: center;
+}
+
+.empty-state {
+    padding: 65px 10px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.empty-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.result-content {
+    display: none;
+}
+
+.result-icon {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.result-title {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.result-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.score {
+    font-size: 44px;
+    font-weight: bold;
+    margin: 25px 0 8px;
+    color: var(--cyan);
+}
+
+.score-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.progress-track {
+    height: 12px;
+    background: #25324a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.detail-box {
+    background: var(--panel2);
+    padding: 15px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.detail-box small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.detail-box strong {
+    font-size: 16px;
+}
+
+/* HISTORY */
+
+.history-card {
+    margin-top: 25px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.secondary-btn {
+    background: var(--panel2);
+    color: var(--cyan);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel2);
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+}
+
+.history-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.genuine-text {
+    color: var(--green);
+}
+
+.fraud-text {
+    color: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+/* LOADING */
+
+.loader {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
+
+@media(max-width: 450px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    .result-details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .history-item {
+        align-items: flex-start;
+        font-size: 13px;
+    }
+}
+
+/* PRINT REPORT */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header, .hero, #jobForm, .history-card,
+    footer, .card-subtitle, .secondary-btn {
+        display: none !important;
+    }
+
+    .dashboard {
+        display: block;
+    }
+
+    .card {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+
+    .result-content {
+        display: block !important;
+    }
+
+    .result-description, .score-label,
+    .detail-box small {
+        color: #444;
+    }
+
+    .detail-box {
+        background: white;
+        border: 1px solid #ccc;
+    }
+
+    .progress-track {
+        border: 1px solid #ccc;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>Fake Job Detector</h1>
+<header>
+    <div class="logo">⚡ JOBGUARD AI</div>
+    <div class="status">● AI SYSTEM INTERFACE</div>
+</header>
 
-    <p class="subtitle">
-        AI Based Fake Job Prediction System
+<section class="hero">
+    <h1>Fake Job <span>Detector</span></h1>
+    <p>
+        AI-powered job fraud detection system.
+        Analyze job information and identify potential warning signs.
+    </p>
+</section>
+
+<div class="dashboard">
+
+<!-- INPUT SECTION -->
+
+<section class="card">
+
+    <h2>🔍 Job Analysis</h2>
+    <p class="card-subtitle">
+        Enter job information for AI-based analysis.
     </p>
 
     <form id="jobForm">
 
-        <label>Job Title</label>
+        <label>Job Title *</label>
         <input type="text" id="title" required
-               placeholder="Example: Python Developer">
+        placeholder="Example: Python Developer">
 
         <label>Company Profile</label>
         <textarea id="company_profile"
-                  placeholder="Enter company details"></textarea>
+        placeholder="Enter company information"></textarea>
 
         <label>Job Description</label>
         <textarea id="description"
-                  placeholder="Enter job description"></textarea>
+        placeholder="Enter complete job description"></textarea>
 
         <label>Requirements</label>
         <textarea id="requirements"
-                  placeholder="Enter job requirements"></textarea>
+        placeholder="Enter job requirements"></textarea>
 
-        <label>Employment Type</label>
-        <select id="employment_type">
-            <option value="unknown">Unknown</option>
-            <option value="Full-time">Full-time</option>
-            <option value="Part-time">Part-time</option>
-            <option value="Contract">Contract</option>
-            <option value="Temporary">Temporary</option>
-            <option value="Other">Other</option>
-        </select>
+        <div class="form-grid">
 
-        <label>Required Experience</label>
-        <select id="required_experience">
-            <option value="unknown">Unknown</option>
-            <option value="Internship">Internship</option>
-            <option value="Entry level">Entry level</option>
-            <option value="Associate">Associate</option>
-            <option value="Mid-Senior level">Mid-Senior level</option>
-            <option value="Director">Director</option>
-            <option value="Executive">Executive</option>
-        </select>
+            <div>
+                <label>Employment Type</label>
+                <select id="employment_type">
+                    <option value="unknown">Unknown</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Temporary">Temporary</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-        <label>Required Education</label>
-        <select id="required_education">
-            <option value="unknown">Unknown</option>
-            <option value="High School or equivalent">High School</option>
-            <option value="Bachelor's Degree">Bachelor's Degree</option>
-            <option value="Master's Degree">Master's Degree</option>
-            <option value="Unspecified">Unspecified</option>
-            <option value="Other">Other</option>
-        </select>
+            <div>
+                <label>Required Experience</label>
+                <select id="required_experience">
+                    <option value="unknown">Unknown</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Entry level">Entry level</option>
+                    <option value="Associate">Associate</option>
+                    <option value="Mid-Senior level">Mid-Senior level</option>
+                    <option value="Director">Director</option>
+                    <option value="Executive">Executive</option>
+                </select>
+            </div>
 
-        <label>Telecommuting</label>
-        <select id="telecommuting">
-            <option value="0">No</option>
-            <option value="1">Yes</option>
-        </select>
+            <div>
+                <label>Required Education</label>
+                <select id="required_education">
+                    <option value="unknown">Unknown</option>
+                    <option value="High School or equivalent">High School</option>
+                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    <option value="Master's Degree">Master's Degree</option>
+                    <option value="Unspecified">Unspecified</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-        <label>Company Logo Available?</label>
-        <select id="has_company_logo">
-            <option value="0">No</option>
-            <option value="1">Yes</option>
-        </select>
+            <div>
+                <label>Telecommuting</label>
+                <select id="telecommuting">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
 
-        <label>Screening Questions Available?</label>
-        <select id="has_questions">
-            <option value="0">No</option>
-            <option value="1">Yes</option>
-        </select>
+            <div>
+                <label>Company Logo</label>
+                <select id="has_company_logo">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
 
-        <button type="submit" id="predictBtn">
-            Check Job Authenticity
+            <div>
+                <label>Screening Questions</label>
+                <select id="has_questions">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn" id="predictBtn">
+            ⚡ Analyze Job with AI
         </button>
 
     </form>
 
-    <div id="result"></div>
+</section>
+
+
+<!-- RESULT SECTION -->
+
+<section class="card result-card">
+
+    <h2>🧠 AI Analysis Result</h2>
+
+    <p class="card-subtitle">
+        Machine learning prediction dashboard
+    </p>
+
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🛡️</div>
+        <h3>Ready to Analyze</h3>
+        <p>Submit job details to see prediction results.</p>
+    </div>
+
+    <div class="result-content" id="resultContent">
+
+        <div class="result-icon" id="resultIcon"></div>
+
+        <h3 class="result-title" id="resultTitle"></h3>
+
+        <p class="result-description" id="resultDescription"></p>
+
+        <div class="score" id="score">0%</div>
+
+        <div class="score-label">
+            Model-estimated Fraud Probability
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="result-details">
+
+            <div class="detail-box">
+                <small>Prediction</small>
+                <strong id="predictionText">--</strong>
+            </div>
+
+            <div class="detail-box">
+                <small>Risk Level</small>
+                <strong id="riskText">--</strong>
+            </div>
+
+        </div>
+
+        <p class="result-description" style="margin-top:20px">
+            This is an ML model prediction, not independent verification
+            of the employer or job posting.
+        </p>
+
+        <button class="primary-btn" onclick="window.print()">
+            📄 Download / Print Report
+        </button>
+
+    </div>
+
+    <div id="errorMessage" style="display:none;color:#fbbf24;margin-top:20px">
+    </div>
+
+</section>
 
 </div>
 
+
+<!-- HISTORY SECTION -->
+
+<section class="card history-card">
+
+    <div class="history-header">
+        <div>
+            <h2>📊 Recent Analysis</h2>
+            <p class="card-subtitle" style="margin:8px 0 0">
+                Your recent prediction history on this browser.
+            </p>
+        </div>
+
+        <button class="secondary-btn" onclick="clearHistory()">
+            Clear History
+        </button>
+    </div>
+
+    <div id="historyList">
+        <p style="color:#94a3b8">No analysis history available.</p>
+    </div>
+
+</section>
+
+
+<footer>
+    <p>JOBGUARD AI | Fake Job Detection System</p>
+    <p>Built with FastAPI, Python and Machine Learning</p>
+    <p>AI predictions can be incorrect. Always verify job offers independently.</p>
+</footer>
+
+</div>
+
+
 <script>
 
-document.getElementById("jobForm").addEventListener("submit", async function(event) {
+// ----------------------------------
+// 1. ELEMENTS
+// ----------------------------------
+
+const form = document.getElementById("jobForm");
+const button = document.getElementById("predictBtn");
+
+const emptyState = document.getElementById("emptyState");
+const resultContent = document.getElementById("resultContent");
+const errorMessage = document.getElementById("errorMessage");
+
+
+// ----------------------------------
+// 2. LOAD HISTORY
+// ----------------------------------
+
+function getHistory() {
+    try {
+        return JSON.parse(localStorage.getItem("jobHistory") || "[]");
+    } catch {
+        return [];
+    }
+}
+
+
+function saveHistory(item) {
+
+    const history = getHistory();
+
+    history.unshift(item);
+
+    localStorage.setItem(
+        "jobHistory",
+        JSON.stringify(history.slice(0, 10))
+    );
+
+    displayHistory();
+}
+
+
+// ----------------------------------
+// 3. DISPLAY HISTORY
+// ----------------------------------
+
+function displayHistory() {
+
+    const history = getHistory();
+    const list = document.getElementById("historyList");
+
+    list.replaceChildren();
+
+    if (history.length === 0) {
+        list.textContent = "No analysis history available.";
+        return;
+    }
+
+    history.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const left = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+
+        const date = document.createElement("small");
+        date.textContent = item.date;
+
+        left.append(title, date);
+
+        const right = document.createElement("strong");
+        right.textContent =
+            item.fraudulent ? "Potential Fraud" : "Legitimate";
+
+        right.className =
+            item.fraudulent ? "fraud-text" : "genuine-text";
+
+        row.append(left, right);
+        list.appendChild(row);
+
+    });
+}
+
+
+// ----------------------------------
+// 4. CLEAR HISTORY
+// ----------------------------------
+
+function clearHistory() {
+
+    if (!confirm("Clear all prediction history?")) {
+        return;
+    }
+
+    localStorage.removeItem("jobHistory");
+    displayHistory();
+}
+
+
+// ----------------------------------
+// 5. PREDICTION FORM
+// ----------------------------------
+
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const button = document.getElementById("predictBtn");
-    const result = document.getElementById("result");
+    errorMessage.style.display = "none";
+    resultContent.style.display = "none";
+    emptyState.style.display = "block";
 
     const jobData = {
-        title: document.getElementById("title").value,
-        company_profile: document.getElementById("company_profile").value,
-        description: document.getElementById("description").value,
-        requirements: document.getElementById("requirements").value,
 
-        employment_type: document.getElementById("employment_type").value,
-        required_experience: document.getElementById("required_experience").value,
-        required_education: document.getElementById("required_education").value,
+        title: document.getElementById("title").value.trim(),
 
-        telecommuting: Number(document.getElementById("telecommuting").value),
-        has_company_logo: Number(document.getElementById("has_company_logo").value),
-        has_questions: Number(document.getElementById("has_questions").value)
+        company_profile:
+            document.getElementById("company_profile").value,
+
+        description:
+            document.getElementById("description").value,
+
+        requirements:
+            document.getElementById("requirements").value,
+
+        employment_type:
+            document.getElementById("employment_type").value,
+
+        required_experience:
+            document.getElementById("required_experience").value,
+
+        required_education:
+            document.getElementById("required_education").value,
+
+        telecommuting:
+            Number(document.getElementById("telecommuting").value),
+
+        has_company_logo:
+            Number(document.getElementById("has_company_logo").value),
+
+        has_questions:
+            Number(document.getElementById("has_questions").value)
+
     };
 
+
+    // Loading state
+
     button.disabled = true;
-    button.innerText = "Checking...";
-    result.style.display = "block";
-    result.className = "";
-    result.innerText = "Please wait, analyzing job details...";
+
+    button.innerHTML =
+        '<span class="loader"></span> Analyzing Job...';
+
 
     try {
 
         const response = await fetch("/predict", {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify(jobData)
+
         });
+
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.detail
-                ? JSON.stringify(data.detail)
-                : "Prediction failed");
+            throw new Error(
+                typeof data.detail === "string"
+                ? data.detail
+                : JSON.stringify(data.detail || "Prediction failed")
+            );
         }
 
-        const probability = (data.probability * 100).toFixed(2);
 
-        if (data.fraudulent === 1) {
-            result.className = "fraud";
-            result.innerHTML =
-                "<h2>⚠️ Potential Fake Job</h2>" +
-                "<p>Fraud Probability: " + probability + "%</p>";
-        } else {
-            result.className = "genuine";
-            result.innerHTML =
-                "<h2>✅ Potential Genuine Job</h2>" +
-                "<p>Fraud Probability: " + probability + "%</p>";
+        // Read prediction
+
+        const fraudulent = Number(
+            data.fraudulent ?? data.fradulent
+        );
+
+        const probability = Number(data.probability);
+
+        if (
+            ![0, 1].includes(fraudulent) ||
+            !Number.isFinite(probability) ||
+            probability < 0 ||
+            probability > 1
+        ) {
+            throw new Error("Invalid prediction response from server.");
         }
 
-    } catch (error) {
 
-        result.className = "error";
-        result.innerText = "Error: " + error.message;
+        const percentage = probability * 100;
 
-    } finally {
+        const risk =
+            data.risk_level ||
+            (
+                probability >= 0.7 ? "High" :
+                probability >= 0.4 ? "Medium" : "Low"
+            );
+
+
+        // Display result
+
+        emptyState.style.display = "none";
+        resultContent.style.display = "block";
+
+        document.getElementById("score").textContent =
+            percentage.toFixed(2) + "%";
+
+        document.getElementById("predictionText").textContent =
+            fraudulent ? "Potential Fraud" : "Legitimate";
+
+        document.getElementById("riskText").textContent = risk;
+
+        document.getElementById("resultTitle").textContent =
+            fraudulent
+            ? "Potential Fake Job Detected"
+            : "Job Classified as Legitimate";
+
+        document.getElementById("resultIcon").textContent =
+            fraudulent ? "⚠️" : "✅";
+
+        document.getElementById("resultDescription").textContent =
+            fraudulent
+            ? "The model has classified this job posting as potentially fraudulent. Verify the employer and offer carefully."
+            : "The model has classified this job posting as legitimate. This does not guarantee that the employer or offer is genuine.";
+
+
+        document.getElementById("score").style.color =
+            fraudulent ? "#ef4444" : "#22c55e";
+
+        document.getElementById("progressFill").style.width =
+            percentage + "%";
+
+        document.getElementById("progressFill").style.background =
+            fraudulent
+            ? "linear-gradient(90deg,#f97316,#ef4444)"
+            : "linear-gradient(90deg,#22d3ee,#22c55e)";
+
+
+        document.getElementById("predictionText").className =
+            fraudulent ? "fraud-text" : "genuine-text";
+
+
+        // Save history
+
+        saveHistory({
+
+            title: jobData.title,
+
+            fraudulent: fraudulent,
+
+            probability: probability,
+
+            date: new Date().toLocaleString()
+
+        });
+
+    }
+
+    catch(error) {
+
+        resultContent.style.display = "none";
+        emptyState.style.display = "none";
+
+        errorMessage.style.display = "block";
+        errorMessage.textContent =
+            "⚠️ Error: " + error.message;
+
+    }
+
+    finally {
 
         button.disabled = false;
-        button.innerText = "Check Job Authenticity";
+
+        button.textContent = "⚡ Analyze Job with AI";
 
     }
 
 });
+
+
+// ----------------------------------
+// 6. INITIALIZE
+// ----------------------------------
+
+displayHistory();
 
 </script>
 
